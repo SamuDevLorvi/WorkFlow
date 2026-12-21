@@ -1,19 +1,15 @@
-import { Navigate, Route, Routes } from 'react-router'
-import Layout from './components/layout/Layout'
 import BolsaTrabajoPage from './pages/BolsaTrabajo/BolsaTrabajoPage'
-import TableroTecnicosPage from './pages/TableroTecnicos/TableroTecnicosPage'
-import VistaTrabajadorPage from './pages/VistaTrabajador/VistaTrabajadorPage'
 
 function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<BolsaTrabajoPage />} />
-        <Route path="tablero" element={<TableroTecnicosPage />} />
-        <Route path="trabajador" element={<VistaTrabajadorPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Route>
-    </Routes>
+    <div className="flex min-h-screen flex-col">
+      <header className="flex h-14 items-center border-b border-border bg-surface px-6">
+        <span className="text-xl font-bold text-primary">WorkFlow</span>
+      </header>
+      <main className="flex-1 p-6">
+        <BolsaTrabajoPage />
+      </main>
+    </div>
   )
 }
 
